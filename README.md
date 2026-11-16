@@ -31,8 +31,8 @@ It ends 3 s after nobody is in combat any more. DPS and HPS are divided by the f
 hit once the fight is over). By default the numbers reset when the next fight starts. The last fight stays on
 screen until then.
 
-Solo, it tracks just you. In a party it tracks the members of your party list (alliance members aren't
-included).
+It tracks everyone in the on-screen party list, including Trust and Duty Support NPCs. Solo, that's just you.
+Alliance members aren't included.
 
 ## Commands and settings
 

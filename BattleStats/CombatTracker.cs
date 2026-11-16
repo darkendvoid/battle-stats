@@ -5,6 +5,7 @@ using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.Types;
 using Dalamud.Plugin.Services;
+using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using Lumina.Excel.Sheets;
 
 namespace BattleStats;
@@ -234,25 +235,62 @@ public sealed class CombatTracker : IDisposable
     private void RefreshParty()
     {
         var list = new List<PartyMemberInfo>(8);
-        if (partyList.Length > 0)
+        // Prefer the on-screen party list, which also has Trust / Duty Support NPCs.
+        // Fall back to the player-only party list, then to just ourselves.
+        if (!ReadHudParty(list))
         {
             foreach (var pm in partyList)
             {
-                if (pm.EntityId == 0 || pm.EntityId == InvalidId)
-                    continue;
-                list.Add(MakeInfo(pm.EntityId, pm.Name.TextValue, pm.ClassJob.ValueNullable));
+                if (pm.EntityId != 0 && pm.EntityId != InvalidId)
+                    list.Add(MakeInfo(pm.EntityId, pm.Name.TextValue, pm.ClassJob.ValueNullable));
             }
-        }
-        else if (objectTable.LocalPlayer is { } me)
-        {
-            // Solo: the party list is empty, so track just ourselves.
-            list.Add(MakeInfo(me.EntityId, me.Name.TextValue, me.ClassJob.ValueNullable));
+            if (list.Count == 0 && objectTable.LocalPlayer is { } me)
+                list.Add(MakeInfo(me.EntityId, me.Name.TextValue, me.ClassJob.ValueNullable));
         }
 
         party = list;
         partyIds = list.Select(m => m.EntityId).ToHashSet();
         foreach (var m in list)
             knownMembers[m.EntityId] = m;
+    }
+
+    /// <summary>
+    /// Members of the party list HUD, in the order shown on screen. Unlike <see cref="IPartyList"/> (players
+    /// only) this includes Trust and Duty Support NPCs. False if the HUD has no members.
+    /// </summary>
+    private unsafe bool ReadHudParty(List<PartyMemberInfo> list)
+    {
+        var hud = AgentHUD.Instance();
+        if (hud == null || hud->PartyMemberCount <= 0)
+            return false;
+
+        var members = hud->PartyMembers;
+        var count = Math.Min((int)hud->PartyMemberCount, members.Length);
+        for (var i = 0; i < count; i++)
+        {
+            var id = members[i].EntityId;
+            if (id == 0 || id == InvalidId)
+                continue;
+
+            string? name = null;
+            ClassJob? job = null;
+            if (objectTable.SearchByEntityId(id) is ICharacter c)
+            {
+                name = c.Name.TextValue;
+                job = c.ClassJob.ValueNullable;
+            }
+            else if (partyList.FirstOrDefault(p => p.EntityId == id) is { } pm)
+            {
+                // Out of range party member: no game object, but the party list still knows them.
+                name = pm.Name.TextValue;
+                job = pm.ClassJob.ValueNullable;
+            }
+            if (string.IsNullOrEmpty(name))
+                name = members[i].Name.HasValue ? members[i].Name.ToString() : "?";
+
+            list.Add(MakeInfo(id, name, job));
+        }
+        return list.Count > 0;
     }
 
     private PartyMemberInfo MakeInfo(uint id, string name, ClassJob? job)
