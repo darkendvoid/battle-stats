@@ -14,6 +14,9 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>Clear the numbers when a new fight starts. Off = keep adding up across fights.</summary>
     public bool ResetOnNewCombat { get; set; } = true;
 
+    /// <summary>Clear the numbers when a duty starts (the "duty commenced" moment).</summary>
+    public bool ResetOnDutyStart { get; set; } = true;
+
     /// <summary>Stop the window being moved or resized.</summary>
     public bool LockWindow { get; set; }
 

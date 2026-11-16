@@ -1,5 +1,6 @@
 using BattleStats.Windows;
 using Dalamud.Game.Command;
+using Dalamud.Game.DutyState;
 using Dalamud.Interface.Windowing;
 using Dalamud.IoC;
 using Dalamud.Plugin;
@@ -20,6 +21,7 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static ICondition Condition { get; private set; } = null!;
     [PluginService] internal static IClientState ClientState { get; private set; } = null!;
     [PluginService] internal static IChatGui ChatGui { get; private set; } = null!;
+    [PluginService] internal static IDutyState DutyState { get; private set; } = null!;
     [PluginService] internal static IPluginLog Log { get; private set; } = null!;
 
     public Configuration Configuration { get; }
@@ -50,6 +52,13 @@ public sealed class Plugin : IDalamudPlugin
         PluginInterface.UiBuilder.Draw += windowSystem.Draw;
         PluginInterface.UiBuilder.OpenMainUi += statsWindow.Toggle;
         PluginInterface.UiBuilder.OpenConfigUi += configWindow.Toggle;
+        DutyState.DutyStarted += OnDutyStarted;
+    }
+
+    private void OnDutyStarted(IDutyStateEventArgs args)
+    {
+        if (Configuration.ResetOnDutyStart)
+            Tracker.Reset();
     }
 
     public void SaveConfig() => PluginInterface.SavePluginConfig(Configuration);
@@ -76,6 +85,7 @@ public sealed class Plugin : IDalamudPlugin
 
     public void Dispose()
     {
+        DutyState.DutyStarted -= OnDutyStarted;
         PluginInterface.UiBuilder.Draw -= windowSystem.Draw;
         PluginInterface.UiBuilder.OpenMainUi -= statsWindow.Toggle;
         PluginInterface.UiBuilder.OpenConfigUi -= configWindow.Toggle;

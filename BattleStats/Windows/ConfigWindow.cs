@@ -29,6 +29,15 @@ public sealed class ConfigWindow : Window
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip("Off: numbers keep adding up across fights until you press Reset.");
 
+        var resetDuty = cfg.ResetOnDutyStart;
+        if (ImGui.Checkbox("Reset when a duty starts", ref resetDuty))
+        {
+            cfg.ResetOnDutyStart = resetDuty;
+            changed = true;
+        }
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("Clears the numbers when the duty commences. Useful with fight reset off,\nso each dungeon or trial run is counted on its own.");
+
         var hide = cfg.HideOutOfCombat;
         if (ImGui.Checkbox("Hide when not in a fight", ref hide))
         {

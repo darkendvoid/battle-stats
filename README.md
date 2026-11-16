@@ -38,7 +38,7 @@ Alliance members aren't included.
 
 - `/bstats`: toggle the window. `/bstats reset`: clear the numbers. `/bstats config`: settings.
 - The window header has the fight timer, a reset button and a settings button.
-- Settings: reset at the start of each fight, hide when not in a fight, lock the window, show the title bar,
+- Settings: reset at the start of each fight, reset when a duty starts (on by default), hide when not in a fight, lock the window, show the title bar,
   background opacity.
 
 ## Install
