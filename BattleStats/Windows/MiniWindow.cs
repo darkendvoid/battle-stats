@@ -14,10 +14,13 @@ namespace BattleStats.Windows;
 /// (and HPS for healers) and totals, and Reset. The title bar button brings the main window back; the close button
 /// closes both. Its title bar, hiding outside fights and locking follow the Mini window settings. Its background is the
 /// theme's, as in every other window; Dalamud's window menu (the title bar's menu button) changes its opacity.
+/// Its size is fixed: always eight member rows, blank when the party is smaller.
 /// </summary>
 public sealed class MiniWindow : Window
 {
     private const float Width = 300f;
+    // Rows the meter always has, two lines each: a full party.
+    private const int Rows = 8;
     private readonly Plugin plugin;
 
     public MiniWindow(Plugin plugin) : base("Battle Stats###BattleStatsMini")
@@ -73,13 +76,18 @@ public sealed class MiniWindow : Window
         if (t.IsActive) ImGui.TextUnformatted(time);
         else ImGui.TextDisabled(time);
 
+        // Always a full party's rows, so the window keeps its size as people join, leave or the party changes.
+        // Past that (people who left but have numbers), the last row says how many more the full window lists.
         var members = t.GetView();
-        if (members.Count == 0) ImGui.TextDisabled("No party.");
         var seconds = Math.Max(t.Duration.TotalSeconds, 1);
-        foreach (var (m, s) in members)
+        var shown = members.Count > Rows ? Rows - 1 : members.Count;
+        for (var i = 0; i < Rows; i++)
         {
             ImGui.Spacing();
-            DrawMember(m, s, seconds);
+            if (i < shown) DrawMember(members[i].Member, members[i].Stats, seconds);
+            else if (i == 0 && members.Count == 0) Widgets.FixedLinesText("No party.", 2);
+            else if (i == shown && members.Count > Rows) Widgets.FixedLinesText($"{members.Count - shown} more in the full window.", 2);
+            else Widgets.FixedLinesText("", 2);
         }
 
         ImGui.Spacing();
