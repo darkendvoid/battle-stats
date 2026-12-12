@@ -9,6 +9,6 @@
     "combat",
     "party"
   ],
-  "RepoUrl": "https://git.lab.coylebox.net/acoyle/battle-stats",
-  "IconUrl": "https://git.lab.coylebox.net/acoyle/battle-stats/raw/branch/main/BattleStats/images/icon.png"
+  "RepoUrl": "https://github.com/darkendvoid/battle-stats",
+  "IconUrl": "https://raw.githubusercontent.com/darkendvoid/battle-stats/main/BattleStats/images/icon.png"
 }

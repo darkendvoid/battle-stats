@@ -15,10 +15,19 @@ The job tag next to each name is coloured by role (tank blue, healer green, DPS 
 
 ## Install
 
-Add the custom plugin repository
-`https://git.lab.coylebox.net/acoyle/ffxiv-plugins/raw/branch/main/pluginmaster.json`
-in `/xlsettings` → Experimental → Custom Plugin Repositories, then install Battle Stats from `/xlplugins`.
-Releases are published with `publish.py` in the [ffxiv-plugins](https://git.lab.coylebox.net/acoyle/ffxiv-plugins) repo.
+1. In game, open `/xlsettings` → **Experimental** → **Custom Plugin Repositories**.
+2. Paste this URL into an empty row and click **+**:
+
+   ```
+   https://raw.githubusercontent.com/darkendvoid/DalamudPlugins/main/repo.json
+   ```
+
+3. Make sure its **Enabled** box is ticked, then click **Save and Close**.
+4. Open `/xlplugins`, search for **Battle Stats** and click **Install**.
+5. Open it with `/bstats`.
+
+Updates arrive through `/xlplugins` like any other plugin. Releases and changelogs:
+[github.com/darkendvoid/battle-stats/releases](https://github.com/darkendvoid/battle-stats/releases).
 
 ## Requirements
 
@@ -47,8 +56,6 @@ opacity, as in Automator and Ocean Fisher.
 
 Updating from 1.0: the old small stats window is now the meter, so if it was showing, Battle Stats loads minimized.
 The meter starts at the upper right of the screen once; drag it back to where you had it.
-
-The windows follow the shared [plugin style guide](https://git.lab.coylebox.net/acoyle/plugin-template/src/branch/main/STYLE_GUIDE.md).
 
 ## How it reads the battle log
 
@@ -109,7 +116,7 @@ cd BattleStats && dotnet build -c Release
 ```
 
 In game, open `/xlsettings` → Experimental → Dev Plugin Locations and add
-`Z:\home\acoyle\Apps\FFXIV\battle-stats\BattleStats\dist\BattleStats.dll`, save, then enable
+the full path to `BattleStats\dist\BattleStats.dll` (under Wine or Proton, `Z:` plus the Linux path), save, then enable
 "Battle Stats" under Dev Tools → Installed Dev Plugins in `/xlplugins`.
 
 ## License
