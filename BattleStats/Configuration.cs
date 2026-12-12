@@ -39,9 +39,6 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>Hide the mini window while nobody in the party is in a fight.</summary>
     public bool HideOutOfCombat { get; set; }
 
-    /// <summary>The mini window's background opacity, 0 to 1.</summary>
-    public float BackgroundOpacity { get; set; } = 0.75f;
-
     /// <summary>
     /// Brings an older configuration up to date; true when anything changed and it should be saved. Version 1 had only
     /// the small stats window, which is now the mini window: if it was open, the plugin now loads minimized.

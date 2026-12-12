@@ -41,8 +41,9 @@ when the plugin loads.
 **Meter** (the mini window): what the main window minimizes to, 300 pixels wide: the fight's state and time, then each
 member with DPS (and HPS for healers) on the first line and Dmg / Healed / Taken underneath, and **Reset**. Its restore
 button, `/bstats` and the plugin installer's Open and Settings buttons bring the full window back. Its close button
-closes it without bringing the main window back. Settings → *Mini window* hides it outside fights, locks it, hides its
-title bar or makes it see-through.
+closes it without bringing the main window back. Settings → *Mini window* hides it outside fights, locks it or hides its
+title bar. Its background matches the other windows; Dalamud's window menu (the title bar's menu button) changes its
+opacity, as in Automator and Ocean Fisher.
 
 Updating from 1.0: the old small stats window is now the meter, so if it was showing, Battle Stats loads minimized.
 The meter starts at the upper right of the screen once; drag it back to where you had it.
@@ -88,7 +89,6 @@ Alliance members aren't included.
 | Mini window | Hide when not in a fight | the meter shows only during a fight |
 | Mini window | Lock position | stops the meter from being dragged |
 | Mini window | Show title bar | the meter's title bar with its restore and close buttons |
-| Mini window | Background opacity | 0 (clear) to 1 (solid) |
 
 ## Layout
 

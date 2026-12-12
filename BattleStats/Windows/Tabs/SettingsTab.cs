@@ -1,6 +1,5 @@
 using BattleStats.UI;
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Utility;
 
 namespace BattleStats.Windows.Tabs;
 
@@ -32,15 +31,6 @@ public sealed class SettingsTab : ITab
             "Stops the meter from being dragged.");
         Checkbox("Show title bar", cfg.ShowTitleBar, v => cfg.ShowTitleBar = v,
             "The meter's title bar, with its restore and close buttons. Without it, /bstats brings the full window back.");
-
-        var opacity = cfg.BackgroundOpacity;
-        ImGui.SetNextItemWidth(180f * ImGuiHelpers.GlobalScale);
-        if (ImGui.SliderFloat("Background opacity", ref opacity, 0f, 1f, "%.2f"))
-        {
-            cfg.BackgroundOpacity = System.Math.Clamp(opacity, 0f, 1f);
-            plugin.SaveConfigSoon();
-        }
-        Widgets.HelpMarker("How see-through the meter's background is, from 0 (clear) to 1 (solid).");
     }
 
     private void Checkbox(string label, bool value, System.Action<bool> set, string help)

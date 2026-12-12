@@ -78,7 +78,7 @@ public sealed class Plugin : IDalamudPlugin
         PluginInterface.SavePluginConfig(Configuration);
     }
 
-    /// <summary>Saves once the setting has stopped changing for a moment: for sliders, which change every frame while dragged.</summary>
+    /// <summary>Saves once the setting has stopped changing for a moment: for number boxes and sliders, which change many times a second.</summary>
     public void SaveConfigSoon() => saveAt = DateTime.UtcNow + SaveDelay;
 
     private static readonly TimeSpan SaveDelay = TimeSpan.FromSeconds(1);

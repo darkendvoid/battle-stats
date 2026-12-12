@@ -12,7 +12,8 @@ namespace BattleStats.Windows;
 /// <summary>
 /// What the main window minimizes to: the meter. The fight's state and time, then each party member with their DPS
 /// (and HPS for healers) and totals, and Reset. The title bar button brings the main window back; the close button
-/// closes both. Its look (title bar, opacity, hiding outside fights, locking) follows the Mini window settings.
+/// closes both. Its title bar, hiding outside fights and locking follow the Mini window settings. Its background is the
+/// theme's, as in every other window; Dalamud's window menu (the title bar's menu button) changes its opacity.
 /// </summary>
 public sealed class MiniWindow : Window
 {
@@ -49,7 +50,6 @@ public sealed class MiniWindow : Window
         if (cfg.LockWindow) flags |= ImGuiWindowFlags.NoMove;
         if (!cfg.ShowTitleBar) flags |= ImGuiWindowFlags.NoTitleBar;
         Flags = flags;
-        BgAlpha = Math.Clamp(cfg.BackgroundOpacity, 0f, 1f);
         // First appearance only: upper right. After that ImGui keeps wherever it was dragged.
         var display = ImGui.GetIO().DisplaySize;
         ImGui.SetNextWindowPos(new Vector2(display.X * 0.8f, display.Y * 0.15f), ImGuiCond.FirstUseEver, new Vector2(0.5f, 0f));
