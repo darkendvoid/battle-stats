@@ -32,9 +32,21 @@ public sealed class PartyTab : ITab
         ulong partyDamage = 0;
         foreach (var (_, s) in members) partyDamage += s.Damage;
 
-        using var table = ImRaii.Table("##partyTable", 8,
-            ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.SizingStretchProp | ImGuiTableFlags.PadOuterX);
-        if (!table) return;
+        // The table ends before the note below; drawn while it is still open, the note would land in its last column.
+        using (var table = ImRaii.Table("##partyTable", 8,
+            ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.SizingStretchProp | ImGuiTableFlags.PadOuterX))
+        {
+            if (table) DrawRows(members, seconds, partyDamage);
+        }
+
+        ImGui.Spacing();
+        ImGui.PushTextWrapPos(0);
+        ImGui.TextDisabled("HPS is shown for healers. Share is each member's part of the party's damage. Pets and summons count toward their owner.");
+        ImGui.PopTextWrapPos();
+    }
+
+    private static void DrawRows(System.Collections.Generic.List<MemberView> members, double seconds, ulong partyDamage)
+    {
         ImGui.TableSetupColumn("Job", ImGuiTableColumnFlags.WidthFixed);
         ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthStretch, 2.2f);
         foreach (var name in new[] { "DPS", "HPS", "Damage", "Share", "Healed", "Taken" })
@@ -56,11 +68,6 @@ public sealed class PartyTab : ITab
             Number(StatsKit.Format(s.Healing));
             Number(StatsKit.Format(s.DamageTaken));
         }
-
-        ImGui.Spacing();
-        ImGui.PushTextWrapPos(0);
-        ImGui.TextDisabled("HPS is shown for healers. Share is each member's part of the party's damage. Pets and summons count toward their owner.");
-        ImGui.PopTextWrapPos();
     }
 
     private static void Number(string text, bool dim = false)
