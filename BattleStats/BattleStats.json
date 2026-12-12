@@ -2,12 +2,13 @@
   "Name": "Battle Stats",
   "Author": "darkendvoid",
   "Punchline": "Live DPS, HPS, damage, healing and damage taken for your party",
-  "Description": "A small window that tracks your party from the battle log in real time. Below each member it shows damage per second, total damage done, total healed and total damage taken. Healers also show healing per second. Pet damage and healing (fairy, carbuncle, turrets, etc.) counts toward the owner.",
+  "Description": "Tracks your party from the battle log in real time: damage per second, total damage done, total healed and total damage taken for each member, and healing per second for healers. Pet damage and healing (fairy, carbuncle, turrets, etc.) counts toward the owner.\n\nThe main window shows the whole party in a table; minimize it to a small meter that stays on screen during fights. /bstats opens the main window.",
   "Tags": [
     "dps",
     "parser",
     "combat",
     "party"
   ],
-  "RepoUrl": "https://git.lab.coylebox.net/acoyle/battle-stats"
+  "RepoUrl": "https://git.lab.coylebox.net/acoyle/battle-stats",
+  "IconUrl": "https://git.lab.coylebox.net/acoyle/battle-stats/raw/branch/main/BattleStats/images/icon.png"
 }
